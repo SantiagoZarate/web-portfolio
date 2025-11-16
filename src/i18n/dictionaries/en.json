@@ -47,6 +47,20 @@
     "title": "Experience",
     "jobs": [
       {
+        "company": "Imaginary Space",
+        "description": "Building AI applications",
+        "image": "/svg/imaginary_space.svg",
+        "jobs": [
+          {
+            "role": "Full-stack Developer",
+            "contract": "Full Time",
+            "project": "End to end AI solutions for enterprises",
+            "since": "Aug 2025",
+            "until": "Present"
+          }
+        ]
+      },
+      {
         "company": "Freelance",
         "description": "Self-employed freelance web development projects",
         "image": "/svg/freelance.svg",
