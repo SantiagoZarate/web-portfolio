@@ -1,0 +1,72 @@
+---
+import { getI18n } from '@/i18n/getI18n'
+import Layout from '@/layouts/Layout.astro'
+
+const title = 'OG preview'
+const description = 'Preview of the Open Graph card used when santiagozarate.com is shared.'
+const { home } = getI18n('en')
+const ogTitle = home.title
+const ogDescription = home.description
+
+const metaTags = `<meta property="og:title" content="${ogTitle}" />
+<meta property="og:description" content="${ogDescription}" />
+<meta property="og:image" content="https://santiagozarate.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />`
+---
+
+<Layout title={title} description={description} noindex wide>
+  <section class="flex flex-col gap-12">
+    <header class="flex flex-col gap-3">
+      <p class="text-secondary text-xs font-semibold tracking-[0.2em] uppercase">
+        One-off preview · not indexed
+      </p>
+      <h1 class="text-3xl font-semibold">Open Graph card</h1>
+      <p class="text-secondary max-w-[60ch] text-sm">
+        This is the exact <code class="bg-muted rounded px-1.5 py-0.5">/og.png</code> referenced by
+        the
+        <code class="bg-muted rounded px-1.5 py-0.5">og:image</code> meta tag.
+      </p>
+    </header>
+
+    <figure class="flex flex-col gap-3">
+      <img
+        src="/og.png"
+        width="1200"
+        height="630"
+        alt="Santiago Zarate — Full-Stack Developer"
+        class="border-border w-full rounded-xl border"
+      />
+      <figcaption class="text-secondary flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span>1200 × 630 px · PNG</span>
+        <a class="hover:text-primary underline underline-offset-4" href="/og.png" target="_blank">
+          Open full size ↗
+        </a>
+      </figcaption>
+    </figure>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-lg font-semibold">LinkedIn feed preview</h2>
+      <article class="border-border w-full max-w-[520px] overflow-hidden rounded-lg border bg-[#1b1b1b]">
+        <img
+          src="/og.png"
+          width="1200"
+          height="630"
+          alt=""
+          class="aspect-[1200/630] w-full object-cover"
+        />
+        <div class="border-border flex flex-col gap-1 border-t p-3">
+          <p class="text-secondary text-[11px]">santiagozarate.com</p>
+          <p class="text-sm font-semibold">{ogTitle}</p>
+          <p class="text-secondary text-xs leading-relaxed">{ogDescription}</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-lg font-semibold">Meta tags</h2>
+      <pre class="border-border bg-muted/40 overflow-x-auto rounded-lg border p-4 text-xs leading-relaxed"><code>{metaTags}</code></pre>
+    </section>
+  </section>
+</Layout>

@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro build && wrangler pages dev",
     "astro": "astro",
+    "og:generate": "node scripts/generate-og.mjs",
     "deploy": "astro build && wrangler pages deploy",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
