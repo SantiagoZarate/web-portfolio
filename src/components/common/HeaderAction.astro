@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = Pick<HTMLAttributes<"a">, "href" | "hreflang" | "target" | "rel" | "aria-label" | "title">;
+---
+
+<a
+  {...Astro.props}
+  class="group/header-action relative grid size-11 shrink-0 place-items-center rounded-lg transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-secondary"
+>
+  <slot />
+</a>

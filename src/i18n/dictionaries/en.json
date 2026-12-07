@@ -1,60 +1,53 @@
 {
   "education": {
     "title": "Education",
-    "carreer": "University Degree in Computer Science (Technical Program)",
-    "approved": "18/21 Approved courses",
-    "latest": "Latest Courses",
-    "done": "done",
-    "next": "next up",
-    "courses": [
-      {
-        "name": "OS & Network",
-        "skills": ["Linux", "Bash", "OSI"],
-        "done": "true"
-      },
-      {
-        "name": "Database",
-        "skills": ["SQL", "Postgres", "Go"],
-        "done": "true"
-      },
-      {
-        "name": "Software Specification",
-        "skills": ["Requirements", "Diagrams", "Design"],
-        "done": "true"
-      },
-      {
-        "name": "Software Engineering",
-        "skills": ["Use cases", "UML", "Architecture"],
-        "done": "true"
-      },
-      {
-        "name": "Software Laboratory",
-        "skills": ["?"],
-        "done": "false"
-      }
-    ]
+    "technicalDegree": "University Technical Degree in Systems",
+    "graduated": "Graduated November 2025",
+    "bachelorsDegree": "Bachelor’s Degree in Systems",
+    "inProgress": "In progress",
+    "coursework": "Selected coursework",
+    "previousTerm": "Last semester",
+    "currentTerm": "This semester",
+    "nextTerm": "Next semester · Planned",
+    "previousCourses": ["Software Engineering II", "Computing and Society"],
+    "currentCourses": ["Linear Algebra", "Operating Systems and Networks II"],
+    "nextCourses": ["Databases II"]
   },
   "hero": {
     "title": "About Me",
     "greet": "Hi!",
-    "description": "I’m <span class='font-semibold text-white'>Santiago Zarate</span>, a fullstack web Developer from Argentina with a passion for building intuitive UIs, and creating smooth, subtle animations to enhance user experiences."
+    "description": "I’m <span class='font-semibold text-white'>Santiago Zarate</span>, a full-stack developer from Argentina. At Imaginary Space, I build web interfaces, backend services, and data pipelines. I enjoy making interfaces easy to use and adding motion where it helps people understand what’s happening."
   },
   "header": {
-    "role": "Fullstack Developer",
-    "status": "Open to work"
+    "role": "AI Product Engineer",
+    "home": "Home",
+    "switchLanguage": "Switch to Spanish",
+    "alternateHome": "Spanish homepage"
+  },
+  "footer": {
+    "poweredBy": "Powered by Astro",
+    "sourceCode": "Source code",
+    "bookmarks": "Bookmarks",
+    "notes": "Notes",
+    "connect": "Connect"
+  },
+  "home": {
+    "title": "Santiago Zarate | Portfolio",
+    "description": "Portfolio of Santiago Zarate, a full-stack developer from Argentina working on web interfaces, backend services, and data pipelines."
   },
   "experience": {
     "title": "Experience",
     "jobs": [
       {
         "company": "Imaginary Space",
-        "description": "Building AI applications",
+        "description": "Building web products in small teams",
         "image": "/svg/imaginary_space.svg",
         "jobs": [
           {
             "role": "Full-stack Developer",
             "contract": "Full Time",
-            "project": "End to end AI solutions for enterprises",
+            "project": "Web interfaces, backend services, and data pipelines",
+            "summary": "I bring together data from different systems and build features for document extraction, data tagging, and chat. I also evaluate extraction behavior and chatbot prompts and contribute to testing, CI/CD, and deployment.",
             "since": "Aug 2025",
             "until": "Present"
           }

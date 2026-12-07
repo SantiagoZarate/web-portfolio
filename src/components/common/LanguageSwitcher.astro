@@ -1,0 +1,30 @@
+---
+import { getI18n, getLocale } from "@/i18n/getI18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import HeaderAction from "./HeaderAction.astro";
+
+interface Props {
+  localizedPath?: string;
+}
+
+const { localizedPath } = Astro.props;
+const lang = getLocale(Astro.currentLocale);
+const { header } = getI18n(lang);
+const alternateLang = lang === "es" ? "en" : "es";
+const label = localizedPath === undefined ? header.alternateHome : header.switchLanguage;
+---
+
+<HeaderAction
+  href={getRelativeLocaleUrl(alternateLang, localizedPath)}
+  hreflang={alternateLang}
+  aria-label={label}
+  title={label}
+>
+  <img src="/svg/world.svg" class="size-6" alt="" />
+  <span
+    aria-hidden="true"
+    class="absolute right-0 bottom-0 rounded-md border border-border bg-background px-1 text-[10px] leading-tight uppercase"
+  >
+    {alternateLang}
+  </span>
+</HeaderAction>

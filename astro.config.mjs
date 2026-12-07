@@ -1,19 +1,25 @@
 // @ts-check
+import { unified } from '@astrojs/markdown-remark';
 import { defineConfig } from 'astro/config';
-
-import cloudflare from '@astrojs/cloudflare';
 
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: cloudflare({
-    platformProxy: {
-      enabled: true
-    },
+  output: "static",
+  compressHTML: true,
 
-    imageService: "cloudflare"
-  }),
+  markdown: {
+    processor: unified()
+  },
+
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "es"],
+    routing: {
+      prefixDefaultLocale: false
+    }
+  },
 
   vite: {
     plugins: [tailwindcss()]

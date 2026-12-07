@@ -1,34 +1,38 @@
 ---
 import socials from "@/data/socials.json";
+import { getI18n } from "@/i18n/getI18n";
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+const { footer } = getI18n(Astro.currentLocale);
 ---
 
 <footer
   class="border-border mt-20 flex flex-wrap justify-between gap-4 border-t pt-6 pb-12"
 >
   <section class="flex flex-col gap-2">
-    <p class="text-xs">Powered by Astro</p>
+    <p class="text-xs">{footer.poweredBy}</p>
     <a
       href="https://github.com/SantiagoZarate/web-portfolio"
       class="group text-secondary flex items-center gap-2 text-xs"
       target="_blank"
     >
-      Source code
+      {footer.sourceCode}
       <img
-        alt="Top rigth arrow icon"
+        alt=""
         src="/svg/arrow-up-rigth.svg"
         class="size-4 opacity-50 transition group-hover:translate-x-[2px] group-hover:translate-y-[-2px] group-hover:opacity-100"
       />
     </a>
-    <a href="/b" class="text-secondary flex items-center gap-2 text-xs">
-      Bookmarks
+    <a href={getRelativeLocaleUrl("en", "b")} hreflang="en" class="text-secondary flex items-center gap-2 text-xs">
+      {footer.bookmarks}
     </a>
-    <a href="/n" class="text-secondary flex items-center gap-2 text-xs">
-      Notes
+    <a href={getRelativeLocaleUrl("en", "n")} hreflang="en" class="text-secondary flex items-center gap-2 text-xs">
+      {footer.notes}
     </a>
   </section>
   <section class="flex gap-6">
     <article class="flex flex-col gap-4">
-      <p class="text-sm font-semibold">Connect</p>
+      <p class="text-sm font-semibold">{footer.connect}</p>
       <nav class="flex flex-col">
         {
           socials.map((social) => (

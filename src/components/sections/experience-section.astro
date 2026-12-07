@@ -3,7 +3,7 @@ import { getI18n } from "@/i18n/getI18n";
 const { experience, cv } = getI18n(Astro.currentLocale);
 ---
 
-<section id="experiences" class="group/exp flex flex-col gap-4 opacity-0">
+<section id="experiences" class="group/exp flex flex-col gap-4">
   <header class="flex items-center [&>:first-child]:mr-2">
     <img
       class="size-6 translate-x-4 rounded-md border border-primary/20 bg-muted p-1 text-white opacity-0 transition group-hover/exp:translate-x-0 group-hover/exp:opacity-100"
@@ -43,6 +43,9 @@ const { experience, cv } = getI18n(Astro.currentLocale);
                   <p>{project.since} -</p>
                   <p>{project.until}</p>
                 </section>
+                {"summary" in project && (
+                  <p class="w-full text-sm text-secondary">{project.summary}</p>
+                )}
               </li>
             ))}
           </ul>
@@ -69,32 +72,25 @@ const { experience, cv } = getI18n(Astro.currentLocale);
 <script>
   import { animate, inView, stagger } from "motion";
 
-  // fire as soon as we hit that selector in the DOM
-  inView(
-    "#experiences",
-    (target) => {
-      // fade in the section
-      animate(target, { opacity: [0, 1] }, { type: "spring", duration: 1 });
-      console.log("TRIGGERING ANIMATION");
+  let stopObserving: (() => void) | undefined;
+  document.addEventListener("astro:page-load", () => {
+    stopObserving?.();
+    const section = document.querySelector("#experiences");
+    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      // stagger‐animate each project
+    stopObserving = inView(section, (target) => {
       animate(
         target.querySelectorAll(".experience-project"),
         {
-          y: [100, 0],
-          opacity: [0, 1],
-          filter: ["blur(10px)", "blur(0px)"],
+          y: [8, 0],
+          opacity: [0.75, 1],
         },
         {
-          type: "spring",
-          duration: 1,
-          delay: stagger(0.2),
+          ease: [0.23, 1, 0.32, 1],
+          duration: 0.22,
+          delay: stagger(0.05),
         }
       );
-    },
-    {
-      margin: "0px -150px 0px 0px",
-      amount: 0.25,
-    }
-  );
+    }, { amount: 0.15 });
+  });
 </script>

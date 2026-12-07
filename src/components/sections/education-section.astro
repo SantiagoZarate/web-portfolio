@@ -1,7 +1,12 @@
 ---
 import { getI18n } from "@/i18n/getI18n";
 import "./education-timeline.css";
-const i18n = getI18n(Astro.currentLocale);
+const { education } = getI18n(Astro.currentLocale);
+const semesters = [
+  { status: "past", label: education.previousTerm, courses: education.previousCourses },
+  { status: "current", label: education.currentTerm, courses: education.currentCourses },
+  { status: "planned", label: education.nextTerm, courses: education.nextCourses },
+];
 ---
 
 <section class="group flex flex-col gap-4">
@@ -9,105 +14,64 @@ const i18n = getI18n(Astro.currentLocale);
     <img
       class="size-6 translate-x-4 rounded-md border border-primary/20 bg-muted p-1 text-white opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100"
       src="/svg/academic-cap.svg"
-      alt="academic cap icon"
+      alt=""
     />
     <h3
       class="-translate-x-8 font-semibold transition group-hover:translate-x-0"
     >
-      {i18n.education.title}
+      {education.title}
     </h3>
   </header>
   <header class="flex items-center gap-2">
     <img
       src="/images/ungs.jpeg"
       class="size-10 rounded-lg border border-primary/10 object-cover"
-      alt="ungs logo"
+      alt=""
     />
-    <section class="flex flex-col gap-1">
-      <p class="font-semibold">Universidad Nacional de General Sarmiento</p>
-      <footer
-        class="flex flex-wrap items-baseline divide-muted *:flex-1 sm:divide-x sm:[&>:first-child]:pr-2 sm:[&>:last-child]:pl-2"
-      >
-        <p class="min-w-fit text-sm text-secondary">
-          {i18n.education.carreer}
-        </p>
-        <p class="min-w-fit text-xs">{i18n.education.approved}</p>
-      </footer>
-    </section>
+    <p class="font-semibold" lang="es">Universidad Nacional de General Sarmiento</p>
   </header>
-  <section class="flex flex-col gap-6">
-    <header class="flex flex-wrap items-center justify-between">
-      <p class="text-sm font-semibold">{i18n.education.latest}</p>
-      <aside class="flex items-center gap-2 text-xs">
-        <div
-          class="flex items-center gap-1 rounded-lg border border-border px-2 py-1"
-        >
-          <span
-            class="size-2 rounded-full border border-green-400 bg-green-700"
-          >
-          </span>
-          <p>{i18n.education.done}</p>
-        </div>
-        <div
-          class="flex items-center gap-1 rounded-lg border border-border px-2 py-1"
-        >
-          <span class="size-2 rounded-full border border-gray-400 bg-gray-700">
-          </span>
-          <p>{i18n.education.next}</p>
-        </div>
-      </aside>
+  <section class="flex flex-col gap-3">
+    <header class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+      <h4 class="font-semibold">{education.bachelorsDegree}</h4>
+      <p class="text-xs text-secondary">{education.inProgress}</p>
     </header>
-    <article class="timeline relative overflow-hidden *:aspect-square">
+    <p id="selected-coursework" class="text-xs font-semibold">{education.coursework}</p>
+    <div class="relative isolate overflow-hidden">
       <div
+        aria-hidden="true"
         class="absolute inset-0 h-full w-full bg-background bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(50%_50%,black,transparent)]"
       >
       </div>
-      <div class="timeline-line border-l border-t border-dashed border-muted">
+      <div aria-hidden="true" class="timeline-line pointer-events-none border-l border-t border-dashed border-muted">
       </div>
-      {
-        i18n.education.courses.map((course) => (
-          <div
-            data-done={JSON.parse(course.done) ? "" : null}
-            class="course relative bottom-0 flex flex-col justify-center gap-1 opacity-0 data-done:before:border-green-400 before:bg-gray-400 data-done:before:bg-green-700"
-          >
-            <p class="text-center text-xs font-semibold">{course.name}</p>
-            <ul class="flex flex-wrap place-content-center gap-1 px-6 text-secondary">
-              {course.skills.map((skill) => (
-                <li class="rounded-md border border-border p-1 text-[10px]">
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </article>
+      <ol class="timeline *:aspect-square" aria-labelledby="selected-coursework" role="list">
+        {
+          semesters.map((semester) => (
+            <li
+              data-status={semester.status}
+              class="course relative flex flex-col items-center justify-center gap-2 px-2 text-center before:bg-background data-[status=past]:before:border-green-400 data-[status=past]:before:bg-green-700 data-[status=current]:before:bg-gray-400"
+            >
+              <p class="text-[10px] text-secondary">{semester.label}</p>
+              <ul class="flex flex-col gap-1 text-xs font-semibold" role="list">
+                {semester.courses.map((name) => (
+                  <li>
+                    {semester.status === "past" && (
+                      <span aria-hidden="true" class="mr-1 inline-block size-1.5 rounded-full bg-green-400 align-middle"></span>
+                    )}
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  <section class="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-border pt-4">
+    <h4 class="text-sm font-semibold">{education.technicalDegree}</h4>
+    <time class="text-xs text-secondary" datetime="2025-11">
+      {education.graduated}
+    </time>
   </section>
 </section>
-
-<script>
-  import { animate, inView, stagger } from "motion";
-
-  document.addEventListener("astro:page-load", () => {
-    inView(
-      ".course",
-      (target) => {
-        animate(
-          target,
-          {
-            opacity: [0, 1],
-            filter: ["blur(10px)", "blur(0px)"],
-          },
-          {
-            type: "spring",
-            duration: 2,
-            delay: stagger(0.2),
-          }
-        );
-      },
-      {
-        margin: "0px 0px -200px 0px",
-      }
-    );
-  });
-</script>

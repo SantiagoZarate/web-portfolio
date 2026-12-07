@@ -2,7 +2,7 @@
 interface Props {
   id: string;
   title: string;
-  date: string;
+  date: Date;
   description: string;
   category: string;
   slug: string;
@@ -11,7 +11,7 @@ interface Props {
 const { id, title, date, description, category, slug } = Astro.props;
 
 // Format date to be more readable
-const formattedDate = new Date(date).toLocaleDateString("en-US", {
+const formattedDate = date.toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
   day: "numeric",
@@ -47,7 +47,7 @@ const getCategoryColor = (category: string) => {
         >
           {category}
         </span>
-        <time class="text-sm text-secondary" datetime={date}>
+        <time class="text-sm text-secondary" datetime={date.toISOString()}>
           {formattedDate}
         </time>
       </header>
