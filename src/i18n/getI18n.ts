@@ -1,14 +1,12 @@
 import en from './dictionaries/en.json'
 import es from './dictionaries/es.json'
 
-const languages = {
-  SPANISH: 'es',
-  ENGLISH: 'en'
+const dictionaries = { en, es }
+
+export function getLocale(locale: string | undefined) {
+  return locale === 'es' ? 'es' : 'en'
 }
 
 export function getI18n(currentLocale: string | undefined) {
-  if (!currentLocale) return en
-  if (currentLocale === languages.ENGLISH) return en
-  if (currentLocale === languages.SPANISH) return es
-  return en
+  return dictionaries[getLocale(currentLocale)]
 }

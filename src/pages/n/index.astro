@@ -16,13 +16,13 @@ const notes = allNotes.map((note) => ({
   description: note.data.description,
 }));
 
-// Sort notes by date (newest first)
+// Sort newest first, breaking ties independently of the content loader's order.
 const sortedNotes = notes.sort(
-  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  (a, b) => b.date.getTime() - a.date.getTime() || a.title.localeCompare(b.title, "en")
 );
 
 // Group notes by category for filtering
-const notesByCategory = notes.reduce(
+const notesByCategory = sortedNotes.reduce(
   (acc, note) => {
     if (!acc[note.category]) {
       acc[note.category] = [];

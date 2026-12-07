@@ -1,46 +1,18 @@
-# Astro Starter Kit: Basics
+# Santiago Zarate’s Portfolio
 
-```sh
-pnpm create astro@latest -- --template basics
-```
+The portfolio and its notes are prerendered by Astro and served as static files on Cloudflare Pages. The Cloudflare adapter is not needed for this setup.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Local development
 
-## 🚀 Project Structure
+Use Node.js 24 (`nvm use`) and Bun.
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command | What it does |
+| --- | --- |
+| `bun install --frozen-lockfile` | Install dependencies from the lockfile |
+| `bun run dev` | Start the Astro development server |
+| `bun run build` | Build the static site into `dist/` |
+| `bun run preview` | Build and serve the site locally with Cloudflare Pages |
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+With `bun run dev`, hover over an element and press ⌘C (macOS) or Ctrl+C (Windows/Linux) to copy its context with React Grab. This site uses Astro components, so you can copy the element’s HTML, but React component names and source locations aren’t available. React Grab is not included in production builds.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The GitHub Actions workflow deploys `dist/` to the existing `astro-cf` Cloudflare Pages project on pushes to `master`.

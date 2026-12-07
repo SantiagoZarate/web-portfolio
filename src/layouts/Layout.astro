@@ -1,36 +1,45 @@
 ---
 import BottomBlur from '@/components/common/bottom-blur.astro'
 import Footer from '@/components/common/footer.astro'
+import { getLocale } from '@/i18n/getI18n'
 import { ClientRouter } from 'astro:transitions'
 import Header from '../components/common/Header.astro'
 import '../styles/index.css'
 
 interface Props {
   title: string
+  description?: string
+  // Supply a path only when this page is available in both languages.
+  localizedPath?: string
 }
 
-const { title } = Astro.props
+const { title, description, localizedPath } = Astro.props
 ---
 
 <!doctype html>
-<html lang='en'>
+<html lang={getLocale(Astro.currentLocale)}>
   <head>
     <meta charset='UTF-8' />
-    <meta name='description' content='Astro description' />
+    {description && <meta name='description' content={description} />}
     <meta name='viewport' content='width=device-width' />
     <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
     <meta name='generator' content={Astro.generator} />
     <title>{title}</title>
     <ClientRouter />
+    <script>
+      if (import.meta.env.DEV) {
+        void import('react-grab')
+      }
+    </script>
   </head>
   <body class='px-6'>
-    <Header />
+    <Header localizedPath={localizedPath} />
     <main
       class='relative mx-auto grid min-h-dvh max-w-(--breakpoint-tablet) grid-rows-[1fr_auto] pt-36 pb-20'
     >
       <slot />
       <Footer />
-      <BottomBlur />
     </main>
+    <BottomBlur />
   </body>
 </html>

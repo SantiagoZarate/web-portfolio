@@ -99,7 +99,7 @@ const SECTIONS = [
                   rel="noopener noreferrer"
                 >
                   <img
-                    data-round={item.round ? "" : null}
+                    data-round={"round" in item && item.round ? "" : null}
                     class="h-6 w-6 object-cover data-round:rounded-full"
                     src={item.icon}
                     alt={`${item.label} icon`}

@@ -1,62 +1,69 @@
 {
   "education": {
     "title": "Educación",
-    "carreer": "Tecnicatura universitaria en informática",
-    "approved": "18/21 materias aprobadas",
-    "latest": "ultimas materias",
-    "done": "aprobada",
-    "next": "por cursar",
-    "courses": [
-      {
-        "name": "Sist. operativos y Redes",
-        "skills": ["Linux", "Bash", "OSI"],
-        "done": "true"
-      },
-      {
-        "name": "Base de Datos",
-        "skills": ["SQL", "Postgres", "Go"],
-        "done": "true"
-      },
-      {
-        "name": "Especificación de Software",
-        "skills": ["Requerimientos", "Diagramas", "Diseño"],
-        "done": "true"
-      },
-      {
-        "name": "Ingeniería de Software",
-        "skills": ["Casos de Uso", "UML", "Arquitectura"],
-        "done": "true"
-      },
-      {
-        "name": "Laboratorio de Software",
-        "skills": ["?"],
-        "done": "false"
-      }
-    ]
+    "technicalDegree": "Tecnicatura Universitaria en Sistemas",
+    "graduated": "Graduado en noviembre de 2025",
+    "bachelorsDegree": "Licenciatura en Sistemas",
+    "inProgress": "En curso",
+    "coursework": "Materias destacadas",
+    "previousTerm": "Cuatrimestre pasado",
+    "currentTerm": "Cuatrimestre actual",
+    "nextTerm": "Próximo cuatrimestre · Previsto",
+    "previousCourses": ["Ingeniería de Software II", "Informática y Sociedad"],
+    "currentCourses": ["Álgebra Lineal", "Sistemas Operativos y Redes II"],
+    "nextCourses": ["Bases de Datos II"]
   },
   "hero": {
-    "title": "Sobre Mi",
-    "greet": "Hola!",
-    "description": "Soy <span class='font-semibold text-white'>Santiago Zárate</span>, un desarrollador web fullstack de Argentina apasionado por crear interfaces de usuario intuitivas y crear animaciones fluidas y sutiles para mejorar las experiencias de los usuarios."
+    "title": "Sobre mí",
+    "greet": "¡Hola!",
+    "description": "Soy <span class='font-semibold text-white'>Santiago Zárate</span>, desarrollador full-stack de Argentina. En Imaginary Space, desarrollo interfaces web, servicios de backend y pipelines de datos. Me gusta crear interfaces fáciles de usar y sumar animaciones cuando ayudan a entender qué está pasando."
   },
   "header": {
-    "role": "Desarrollador Fullstack",
-    "status": "Disponible para trabajar"
+    "role": "Ingeniero de producto de IA",
+    "home": "Inicio",
+    "switchLanguage": "Cambiar a inglés",
+    "alternateHome": "Inicio en inglés"
+  },
+  "footer": {
+    "poweredBy": "Hecho con Astro",
+    "sourceCode": "Código fuente",
+    "bookmarks": "Marcadores (en inglés)",
+    "notes": "Notas (en inglés)",
+    "connect": "Contacto"
+  },
+  "home": {
+    "title": "Santiago Zárate | Portafolio",
+    "description": "Portafolio de Santiago Zárate, desarrollador full-stack de Argentina. Trabajo en interfaces web, servicios de backend y pipelines de datos."
   },
   "experience": {
     "title": "Experiencia",
     "jobs": [
       {
-        "empresa": "Freelance",
-        "descripcion": "Proyectos de desarrollo web freelance por cuenta propia",
-        "imagen": "/svg/freelance.svg",
-        "puestos": [
+        "company": "Imaginary Space",
+        "description": "Desarrollo de productos web en equipos pequeños",
+        "image": "/svg/imaginary_space.svg",
+        "jobs": [
           {
-            "rol": "Desarrollador Full-stack",
-            "contrato": "Freelance",
-            "proyecto": "Varios proyectos de clientes",
-            "desde": "Ene 2025",
-            "hasta": "Actualidad"
+            "role": "Desarrollador full-stack",
+            "contract": "Tiempo completo",
+            "project": "Interfaces web, servicios de backend y pipelines de datos",
+            "summary": "Integro datos de distintos sistemas y desarrollo funciones de extracción de datos de documentos, etiquetado y chat. También evalúo la extracción y los prompts del chatbot, y contribuyo a las pruebas, CI/CD y despliegues.",
+            "since": "Ago 2025",
+            "until": "Actualidad"
+          }
+        ]
+      },
+      {
+        "company": "Freelance",
+        "description": "Proyectos de desarrollo web freelance por cuenta propia",
+        "image": "/svg/freelance.svg",
+        "jobs": [
+          {
+            "role": "Desarrollador full-stack",
+            "contract": "Freelance",
+            "project": "Varios proyectos de clientes",
+            "since": "Ene 2025",
+            "until": "Actualidad"
           }
         ]
       },
