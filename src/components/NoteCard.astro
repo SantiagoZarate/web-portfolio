@@ -1,37 +1,37 @@
 ---
 interface Props {
-  id: string;
-  title: string;
-  date: Date;
-  description: string;
-  category: string;
-  slug: string;
+  id: string
+  title: string
+  date: Date
+  description: string
+  category: string
+  slug: string
 }
 
-const { id, title, date, description, category, slug } = Astro.props;
+const { id, title, date, description, category, slug } = Astro.props
 
 // Format date to be more readable
-const formattedDate = date.toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
+const formattedDate = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+})
 
 // Category color mapping
 const getCategoryColor = (category: string) => {
   switch (category.toLowerCase()) {
-    case "docker":
-      return "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-700";
-    case "security":
-      return "bg-red-100 text-red-800 border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-700";
-    case "web":
-      return "bg-green-100 text-green-800 border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-700";
-    case "vercel":
-      return "bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-700";
+    case 'docker':
+      return 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-700'
+    case 'security':
+      return 'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-700'
+    case 'web':
+      return 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-700'
+    case 'vercel':
+      return 'bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/20 dark:text-purple-300 dark:border-purple-700'
     default:
-      return "bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600";
+      return 'bg-gray-100 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-600'
   }
-};
+}
 ---
 
 <a href={`/n/${slug}`}>
@@ -53,16 +53,12 @@ const getCategoryColor = (category: string) => {
       </header>
 
       <!-- Title -->
-      <h3
-        class="text-xl font-semibold text-foreground group-hover:text-primary transition-colors"
-      >
+      <h3 class="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
         {title}
       </h3>
 
       <!-- Description -->
-      <p class="text-sm text-secondary line-clamp-3 leading-relaxed">
-        {description}
-      </p>
+      <p class="text-sm text-secondary line-clamp-3 leading-relaxed">{description}</p>
 
       <!-- Read more indicator -->
       <footer class="flex items-center gap-2 text-sm text-primary">
@@ -77,16 +73,14 @@ const getCategoryColor = (category: string) => {
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
-            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          ></path>
         </svg>
       </footer>
     </div>
 
     <!-- Hover overlay -->
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100"
-    >
-    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100"></div>
   </article>
 </a>
 

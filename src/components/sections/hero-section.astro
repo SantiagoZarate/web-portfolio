@@ -5,11 +5,11 @@ const a = Astro.currentLocale
 const i18n = getI18n(a)
 ---
 
-<section class='flex flex-col gap-4'>
-  <h3 class='hero-child font-semibold'>{i18n.hero.title}</h3>
-  <section class='prose prose-invert w-full text-secondary'>
-    <p class='hero-child'>{i18n.hero.greet} 👋</p>
-    <p class='hero-child' set:html={i18n.hero.description} />
+<section class="flex flex-col gap-4">
+  <h3 class="hero-child font-semibold">{i18n.hero.title}</h3>
+  <section class="prose prose-invert w-full text-secondary">
+    <p class="hero-child">{i18n.hero.greet} 👋</p>
+    <p class="hero-child" set:html={i18n.hero.description} />
   </section>
 </section>
 <script>
@@ -22,8 +22,8 @@ const i18n = getI18n(a)
       {
         type: 'spring',
         duration: 2,
-        delay: stagger(0.1)
-      }
+        delay: stagger(0.1),
+      },
     )
   })
 </script>

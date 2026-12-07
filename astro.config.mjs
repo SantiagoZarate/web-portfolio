@@ -1,27 +1,27 @@
 // @ts-check
-import { unified } from '@astrojs/markdown-remark';
-import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark'
+import { defineConfig } from 'astro/config'
 
-import tailwindcss from '@tailwindcss/vite';
+import tailwindcss from '@tailwindcss/vite'
 
 // https://astro.build/config
 export default defineConfig({
-  output: "static",
+  output: 'static',
   compressHTML: true,
 
   markdown: {
-    processor: unified()
+    processor: unified(),
   },
 
   i18n: {
-    defaultLocale: "en",
-    locales: ["en", "es"],
+    defaultLocale: 'en',
+    locales: ['en', 'es'],
     routing: {
-      prefixDefaultLocale: false
-    }
+      prefixDefaultLocale: false,
+    },
   },
 
   vite: {
-    plugins: [tailwindcss()]
-  }
-});
+    plugins: [tailwindcss()],
+  },
+})

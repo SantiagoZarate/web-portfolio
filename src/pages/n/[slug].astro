@@ -1,27 +1,27 @@
 ---
-import GoBackIcon from "@/components/ui/go-back-icon.astro";
-import Prose from "@/components/ui/prose.astro";
-import Layout from "@/layouts/Layout.astro";
-import { getCollection, render } from "astro:content";
-import { format, formatDistanceToNow } from "date-fns";
+import GoBackIcon from '@/components/ui/go-back-icon.astro'
+import Prose from '@/components/ui/prose.astro'
+import Layout from '@/layouts/Layout.astro'
+import { getCollection, render } from 'astro:content'
+import { format, formatDistanceToNow } from 'date-fns'
 // 1. Generate a new path for every collection entry
 export async function getStaticPaths() {
-  const notes = await getCollection("notes");
+  const notes = await getCollection('notes')
 
   return notes.map((note) => ({
     params: { slug: note.data.slug },
     props: { note },
-  }));
+  }))
 }
 
 // 2. For your template, you can get the entry directly from the prop
-const { note } = Astro.props;
-const { Content } = await render(note);
+const { note } = Astro.props
+const { Content } = await render(note)
 
 // Format the date
-const noteDate = new Date(note.data.date);
-const formattedDate = format(noteDate, "MMMM dd, yyyy");
-const relativeTime = formatDistanceToNow(noteDate, { addSuffix: true });
+const noteDate = new Date(note.data.date)
+const formattedDate = format(noteDate, 'MMMM dd, yyyy')
+const relativeTime = formatDistanceToNow(noteDate, { addSuffix: true })
 ---
 
 <Layout title={`${note.data.title} - Santiago Zarate`}>

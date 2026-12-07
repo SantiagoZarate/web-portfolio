@@ -1,42 +1,32 @@
 ---
-import socials from "@/data/socials.json";
-import { getI18n, getLocale } from "@/i18n/getI18n";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import HeaderAction from "./HeaderAction.astro";
-import LanguageSwitcher from "./LanguageSwitcher.astro";
-import "./header.css";
+import socials from '@/data/socials.json'
+import { getI18n, getLocale } from '@/i18n/getI18n'
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import HeaderAction from './HeaderAction.astro'
+import LanguageSwitcher from './LanguageSwitcher.astro'
+import './header.css'
 
 interface Props {
-  localizedPath?: string;
+  localizedPath?: string
 }
 
-const { localizedPath } = Astro.props;
-const lang = getLocale(Astro.currentLocale);
-const { header } = getI18n(lang);
+const { localizedPath } = Astro.props
+const lang = getLocale(Astro.currentLocale)
+const { header } = getI18n(lang)
 ---
 
 <header class="header fixed left-0 top-0 w-full px-6">
-  <div
-    class="mx-auto flex max-w-(--breakpoint-tablet) items-center justify-between gap-2 sm:gap-6"
-  >
+  <div class="mx-auto flex max-w-(--breakpoint-tablet) items-center justify-between gap-2 sm:gap-6">
     <section class="flex min-w-0 items-center gap-2">
       <a href={getRelativeLocaleUrl(lang)} aria-label={header.home} class="shrink-0">
-        <img
-          class="pfp"
-          src="/images/yo.webp"
-          alt=""
-        />
+        <img class="pfp" src="/images/yo.webp" alt="" />
       </a>
       <section class="flex flex-col gap-1">
         <h3 class="sm:min-w-fit">Santiago Zarate</h3>
         <section class="flex items-center gap-2">
-          <div
-            class="flex items-center gap-2 rounded-full border border-border bg-background px-2 py-1"
-          >
+          <div class="flex items-center gap-2 rounded-full border border-border bg-background px-2 py-1">
             <div class="size-1 rounded-full bg-green-500" aria-hidden="true"></div>
-            <p class="text-[10px] text-secondary">
-              {header.role}
-            </p>
+            <p class="text-[10px] text-secondary">{header.role}</p>
           </div>
         </section>
       </section>
@@ -44,27 +34,20 @@ const { header } = getI18n(lang);
     <section class="flex shrink-0 items-center gap-1 sm:gap-2">
       <LanguageSwitcher localizedPath={localizedPath} />
       <nav class="flex gap-1 sm:gap-2">
-        {
-          socials.map((social) => (
-            <HeaderAction
-              target="_blank"
-              rel="noopener"
-              href={social.href}
-              aria-label={social.name}
-            >
-              <img
-                class="col-start-1 row-start-1 size-6 opacity-0 transition-[translate,opacity] group-hover/header-action:opacity-100 motion-safe:translate-y-2 motion-safe:group-hover/header-action:translate-y-0"
-                alt=""
-                src="/svg/arrow-up-rigth.svg"
-              />
-              <img
-                class="col-start-1 row-start-1 size-6 transition-[translate,opacity] group-hover/header-action:opacity-0 motion-safe:group-hover/header-action:-translate-y-2"
-                alt=""
-                src={social.icon}
-              />
-            </HeaderAction>
-          ))
-        }
+        {socials.map((social) => (
+          <HeaderAction target="_blank" rel="noopener" href={social.href} aria-label={social.name}>
+            <img
+              class="col-start-1 row-start-1 size-6 opacity-0 transition-[translate,opacity] group-hover/header-action:opacity-100 motion-safe:translate-y-2 motion-safe:group-hover/header-action:translate-y-0"
+              alt=""
+              src="/svg/arrow-up-rigth.svg"
+            />
+            <img
+              class="col-start-1 row-start-1 size-6 transition-[translate,opacity] group-hover/header-action:opacity-0 motion-safe:group-hover/header-action:-translate-y-2"
+              alt=""
+              src={social.icon}
+            />
+          </HeaderAction>
+        ))}
       </nav>
     </section>
   </div>
