@@ -1,17 +1,17 @@
 ---
-import { getI18n, getLocale } from "@/i18n/getI18n";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import HeaderAction from "./HeaderAction.astro";
+import { getI18n, getLocale } from '@/i18n/getI18n'
+import { getRelativeLocaleUrl } from 'astro:i18n'
+import HeaderAction from './HeaderAction.astro'
 
 interface Props {
-  localizedPath?: string;
+  localizedPath?: string
 }
 
-const { localizedPath } = Astro.props;
-const lang = getLocale(Astro.currentLocale);
-const { header } = getI18n(lang);
-const alternateLang = lang === "es" ? "en" : "es";
-const label = localizedPath === undefined ? header.alternateHome : header.switchLanguage;
+const { localizedPath } = Astro.props
+const lang = getLocale(Astro.currentLocale)
+const { header } = getI18n(lang)
+const alternateLang = lang === 'es' ? 'en' : 'es'
+const label = localizedPath === undefined ? header.alternateHome : header.switchLanguage
 ---
 
 <HeaderAction

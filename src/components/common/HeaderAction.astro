@@ -1,7 +1,10 @@
 ---
-import type { HTMLAttributes } from "astro/types";
+import type { HTMLAttributes } from 'astro/types'
 
-type Props = Pick<HTMLAttributes<"a">, "href" | "hreflang" | "target" | "rel" | "aria-label" | "title">;
+type Props = Pick<
+  HTMLAttributes<'a'>,
+  'href' | 'hreflang' | 'target' | 'rel' | 'aria-label' | 'title'
+>
 ---
 
 <a

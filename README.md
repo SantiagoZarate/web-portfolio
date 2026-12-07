@@ -6,12 +6,12 @@ The portfolio and its notes are prerendered by Astro and served as static files 
 
 Use Node.js 24 (`nvm use`) and Bun.
 
-| Command | What it does |
-| --- | --- |
-| `bun install --frozen-lockfile` | Install dependencies from the lockfile |
-| `bun run dev` | Start the Astro development server |
-| `bun run build` | Build the static site into `dist/` |
-| `bun run preview` | Build and serve the site locally with Cloudflare Pages |
+| Command                         | What it does                                           |
+| ------------------------------- | ------------------------------------------------------ |
+| `bun install --frozen-lockfile` | Install dependencies from the lockfile                 |
+| `bun run dev`                   | Start the Astro development server                     |
+| `bun run build`                 | Build the static site into `dist/`                     |
+| `bun run preview`               | Build and serve the site locally with Cloudflare Pages |
 
 With `bun run dev`, hover over an element and press ⌘C (macOS) or Ctrl+C (Windows/Linux) to copy its context with React Grab. This site uses Astro components, so you can copy the element’s HTML, but React component names and source locations aren’t available. React Grab is not included in production builds.
 

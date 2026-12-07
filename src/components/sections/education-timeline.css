@@ -1,5 +1,5 @@
 @property --course-hover-color {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: false;
   initial-value: hsl(0deg, 0%, 5%);
 }
@@ -13,20 +13,14 @@
 .timeline-line {
   position: absolute;
   inset: 0;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
   margin: auto;
   height: 1px;
   width: 100%;
 }
 
 .course::before {
-  content: "";
+  content: '';
   border-radius: 9999px;
   border: 1px solid rgb(184, 184, 184);
   position: absolute;
@@ -44,19 +38,11 @@
 
 /* BG Gradient */
 .course {
-  background-image: linear-gradient(
-    0deg,
-    var(--course-hover-color),
-    transparent
-  );
+  background-image: linear-gradient(0deg, var(--course-hover-color), transparent);
 }
 
 .course:nth-child(odd) {
-  background-image: linear-gradient(
-    180deg,
-    var(--course-hover-color),
-    transparent
-  );
+  background-image: linear-gradient(180deg, var(--course-hover-color), transparent);
 }
 
 .course:hover {
@@ -78,13 +64,7 @@
   .timeline-line {
     height: 100%;
     width: 1px;
-    mask-image: linear-gradient(
-      0deg,
-      transparent,
-      black 10%,
-      black 90%,
-      transparent
-    );
+    mask-image: linear-gradient(0deg, transparent, black 10%, black 90%, transparent);
   }
 
   .course::before {
@@ -102,18 +82,10 @@
   }
 
   .course {
-    background-image: linear-gradient(
-      270deg,
-      var(--course-hover-color),
-      transparent
-    );
+    background-image: linear-gradient(270deg, var(--course-hover-color), transparent);
   }
 
   .course:nth-child(odd) {
-    background-image: linear-gradient(
-      90deg,
-      var(--course-hover-color),
-      transparent
-    );
+    background-image: linear-gradient(90deg, var(--course-hover-color), transparent);
   }
 }
