@@ -11,9 +11,16 @@ interface Props {
   description?: string
   // Supply a path only when this page is available in both languages.
   localizedPath?: string
+  // Keep one-off pages out of search indexes.
+  noindex?: boolean
+  // Let preview pages use the full viewport width.
+  wide?: boolean
 }
 
-const { title, description, localizedPath } = Astro.props
+const { title, description, localizedPath, noindex = false, wide = false } = Astro.props
+const site = Astro.site ?? new URL('https://santiagozarate.com')
+const canonical = new URL(Astro.url.pathname, site)
+const ogImage = new URL('/og.png', site)
 ---
 
 <!doctype html>
@@ -21,10 +28,27 @@ const { title, description, localizedPath } = Astro.props
   <head>
     <meta charset="UTF-8" />
     {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Santiago Zarate" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Santiago Zarate — Full-Stack Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage.href} />
+
     <ClientRouter />
     <script>
       if (import.meta.env.DEV) {
@@ -34,7 +58,12 @@ const { title, description, localizedPath } = Astro.props
   </head>
   <body class="px-6">
     <Header localizedPath={localizedPath} />
-    <main class="relative mx-auto grid min-h-dvh max-w-(--breakpoint-tablet) grid-rows-[1fr_auto] pt-36 pb-20">
+    <main
+      class:list={[
+        'relative mx-auto grid min-h-dvh grid-rows-[1fr_auto] pt-36 pb-20',
+        wide ? 'max-w-[1280px]' : 'max-w-(--breakpoint-tablet)',
+      ]}
+    >
       <slot />
       <Footer />
     </main>
